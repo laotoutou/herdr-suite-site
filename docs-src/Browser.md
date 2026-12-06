@@ -86,7 +86,7 @@ The viewer inherits daemon settings unchanged. If you explicitly configure `AGEN
 
 Press `a` and enter an existing browser's CDP endpoint, such as `http://127.0.0.1:9222`. Your automation client must expose that endpoint first; a browser using only a pipe transport cannot be reached by port. To attach on pane startup, set `HERDR_BROWSER_CDP_URL` or the plugin's `cdp-url` config file.
 
-The pane does not create or close external targets or override their viewport. `t` opens a tab picker. Its console feed is observable by the page, so attachment is not a stealth or zero-footprint operation. Direct attach accepts `http://` discovery and browser-level `ws://` URLs. The pinned implementation rejects both `https://` discovery and `wss://` URLs.
+The pane does not create or close external targets or override their viewport. `t` opens a tab picker. Its console feed is observable by the page, so attachment is not a stealth or zero-footprint operation. Direct attach accepts `http://` discovery and browser-level `ws://` URLs. The pinned direct-attach implementation rejects both `https://` discovery and `wss://` URLs; this limitation does not apply to agent-browser shared-session mode.
 
 For a workspace dedicated to watching an agent, set `HERDR_BROWSER_OBSERVE=1` or write `1` to the `observe` config file before opening the pane. This blocks pane input and link-triggered navigation. The runtime `o` toggle blocks pane input, but in agent-browser mode a modified link click can navigate through the launcher outside the pane. Observe-only is an interaction setting, not an access-control boundary.
 
@@ -108,7 +108,7 @@ The expected title is `herdr-hosted-fixture`. With direct attach unset, the rend
 
 Press `q` to exit the viewer while keeping the existing agent-browser session available. Use the plugin's **Close** action when you also want to end that workspace's agent-browser session. Use your provider's controls to stop a hosted browser when needed.
 
-The pinned renderer captured a snapshot, picked up a title change and left the shared session available after cleanup with agent-browser 0.45.0 and [an authenticated Cloudbrowser endpoint](https://cloudbrowser.tv/docs/connections#reconnect). This test exercised the renderer directly.
+The pinned renderer captured a snapshot, picked up a title change and left the shared session available after cleanup with agent-browser 0.45.0 and an authenticated hosted endpoint. This test exercised the renderer directly.
 
 ## Choose a tab
 
